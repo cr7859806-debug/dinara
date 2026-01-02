@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adilzhan & Dinara - Үйлену тойына шақыру</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Times+New+Roman&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --font-accent: 'Alex Brush', cursive;
+            --font-main: 'Times New Roman', serif;
+            --color-dark: #333;
+            --color-gold: #bda070;
+            --color-light: #fefdf9;
+            --color-bg: rgba(252, 250, 246, 0.95); /* Чуть прозрачный фон для блоков */
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            color: var(--color-dark);
+            text-align: center;
+            /* ФОТО НА ВЕСЬ ЭКРАН (ФИКСИРОВАННОЕ) */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('background.jpeg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Кнопка музыки */
+        #musicToggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--color-gold);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Первый экран */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.6);
+        }
+        .hero h1 {
+            font-family: var(--font-accent);
+            font-size: 5rem;
+            margin: 0;
+        }
+        .hero h2 {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+        }
+
+        /* Стили секций */
+        .section {
+            padding: 60px 20px;
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: var(--color-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* КАЛЕНДАРЬ */
+        .calendar {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+        .calendar-header {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--color-gold);
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .calendar-grid span { padding: 5px; }
+        .highlight {
+            background-color: var(--color-gold);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            line-height: 25px;
+        }
+
+        /* Таймер */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        #countdown div {
+            flex: 1;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        #countdown span {
+            font-family: var(--font-accent);
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            display: block;
+        }
+
+        /* Кнопка карты */
+        .map-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background-color: var(--color-gold);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        /* Форма */
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-gold);
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .submit-button:disabled { background-color: #ccc; }
+
+        .footer {
+            padding: 60px 20px;
+            background: rgba(51, 51, 51, 0.9);
+            color: white;
+        }
+
+        /* Анимация появления */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s all ease;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 3.5rem; }
+            .section { margin: 20px; padding: 40px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="weddingMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="musicToggle" onclick="toggleMusic()">
+        <span id="musicIcon">🎵</span>
+    </div>
+
+    <header class="hero">
+        <div class="animate-on-scroll">
+            <h1>Adilzhan & Dinara</h1>
+            <h2>23.03.2026</h2>
+        </div>
+    </header>
+
+    <main>
+        <section class="section animate-on-scroll">
+            <h3>Құрметті қонақтар!</h3>
+            <p>Біздің қуанышымызға ортақ болып, жас жұбайларға ақ батаңызды беруіңізді асыға күтеміз.</p>
+        </section>
+
+        <section class="section animate-on-scroll">
+            <h3>Той күні</h3>
+            <div id="countdown">
+                <div><span id="days">0</span> күн</div>
+                <div><span id="hours">0</span> сағат</div>
+                <div><span id="minutes">0</span> мин</div>
+            </div>
+
+            <div class="calendar">
+                <div class="calendar-header">Наурыз 2026</div>
+                <div class="calendar-grid">
+                    <b>Дс</b><b>Сс</b><b>Ср</b><b>Бс</b><b>Жм</b><b>Сб</b><b>Жс</b>
+                    <span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                    <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                    <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+                    <span>20</span><span>21</span><span>22</span><span class="highlight">23</span><span>24</span><span>25</span><span>26</span>
+                    <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section animate-on-scroll">
+            <h3>Мекен-жайымыз</h3>
+            <p>Орал қаласы, "Sultan Saraiy" мейрамханасы</p>
+            <p>Брусиловский көшесі, 4</p>
+            <a href="https://2gis.kz/uralsk/geo/70000001072745037" class="map-button" target="_blank">Картадан қарау</a>
+        </section>
+
+        <section class="section animate-on-scroll">
+            <h3>Растау</h3>
+            <form action="https://formsubmit.co/cr7859806@gmail.com" method="POST" id="rsvpForm">
+                <input type="text" name="Аты" placeholder="Атыңыз" class="form-input" required id="nameInput">
+                <div style="margin: 15px 0;">
+                    <label><input type="radio" name="Қатысу" value="Келемін" required> Келемін</label>
+                    <label style="margin-left: 20px;"><input type="radio" name="Қатысу" value="Келе алмаймын"> Келе алмаймын</label>
+                </div>
+                <button type="submit" class="submit-button" id="submitBtn" disabled>Жіберу</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Той иелері:</p>
+        <h2 style="font-family: var(--font-accent); font-size: 2.5rem;">Ualiolla & Nurgul</h2>
+    </footer>
+
+    <script>
+        // Музыка
+        const audio = document.getElementById('weddingMusic');
+        function toggleMusic() {
+            if (audio.paused) { audio.play(); document.getElementById('musicIcon').innerText = '⏸️'; }
+            else { audio.pause(); document.getElementById('musicIcon').innerText = '🎵'; }
+        }
+
+        // Таймер
+        const weddingDate = new Date('2026-03-23T19:00:00');
+        function updateTimer() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000*60*60*24));
+                document.getElementById('hours').innerText = Math.floor((diff / (1000*60*60)) % 24);
+                document.getElementById('minutes').innerText = Math.floor((diff / 1000 / 60) % 60);
+            }
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Появление блоков
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // Валидация кнопки
+        const form = document.getElementById('rsvpForm');
+        form.addEventListener('input', () => {
+            const name = document.getElementById('nameInput').value.trim();
+            const radio = document.querySelector('input[name="Қатысу"]:checked');
+            document.getElementById('submitBtn').disabled = !(name && radio);
+        });
+    </script>
+</body>
+</html>
